@@ -116,9 +116,7 @@ def main():
             print("\n✅ Correct! (+10 points)")
             score += 20 if diff == "hard" else 10
             correct_count += 1
-            if user_ans.lower() == 'exit':
-                print("Exiting quiz.")
-                return
+           
         else:
             print(f"\n❌ Wrong! Correct answer: {chr(65+q['answer'])}) {q['options'][q['answer']]}")
             wrongs.append({"question": q['question'], "your": user_ans, "correct": chr(65+q['answer'])})
@@ -138,9 +136,7 @@ def main():
         print(f"New personal best in {cat} ({diff.title()})!")
         scores[key] = score
         save_high_scores(scores)
-        if user_ans.lower() == 'exit':
-                print("Exiting quiz.")
-                return
+        
     else:
         print(f"Personal best: {prev}")
     print("Thanks for playing!")
